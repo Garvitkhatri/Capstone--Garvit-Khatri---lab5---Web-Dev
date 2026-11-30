@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiffin Trail | Food delivery menu and restaurants</title>
+  <meta name="description" content="Tiffin Trail is a responsive food delivery website built with HTML5 and CSS3: featured dishes, category filters, restaurant cards and a cart.">
+  <meta name="author" content="Garvit Khatri">
+  <meta name="theme-color" content="#2b1230">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Icon sprite: every icon is drawn once and reused -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.9 6 6.600.9-4.800 4.600 1.2 6.5L12 17.4l-5.9 3.100 1.2-6.5L2.5 9.4l6.600-.9Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M3 6c6-4 12-4 18 0l-9 16L3 6Z"/><circle cx="10" cy="9" r="1.2"/><circle cx="14" cy="12" r="1.2"/></symbol>
+    <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 10a8 6 0 0 1 16 0H4ZM3 14h18M5 17h14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5ZM2 10h20M9 6c-1-1 1-2 0-3M15 6c-1-1 1-2 0-3"/></symbol>
+    <symbol id="i-noodle" viewBox="0 0 24 24"><path d="M3 12h18a9 8 0 0 1-18 0ZM7 12V5M11 12V4M15 12V3M5 8l16-5"/></symbol>
+    <symbol id="i-sushi" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="4"/><path d="M4 8v8c0 2.2 3.600 4 8 4s8-1.800 8-4V8"/><circle cx="12" cy="8" r="1.5"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M6 11a6 6 0 0 1 12 0M4 11h16l-2 9H6l-2-9ZM12 5V3M9 15v2M15 15v2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 9 11 4 20 4c0 10-6 16-15 15ZM5 19l8-8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l3 8H6M13 6h3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4V10ZM3 7h18v3H3zM12 7v13M12 7C8 7 7 3 9.5 3S12 7 12 7Zm0 0c4 0 5-4 2.5-4S12 7 12 7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+  </svg>
+
+  <!-- ========== Header and navigation ========== -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Tiffin Trail home">
+        <img src="images/favicon.svg" alt="Tiffin Trail logo" width="44" height="44">
+        <span>Tiffin Trail</span>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Show or hide navigation menu">
+      <label class="nav-button" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#app">App</a></li>
+          <li>
+            <details class="dropdown">
+              <summary>Help</summary>
+              <ul>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#faq">Questions</a></li>
+                <li><a href="#contact">Contact us</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--small" href="#cart"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg>Cart</a>
+        <a class="btn btn--small" href="#contact">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ========== Hero banner ========== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <h1 id="hero-title">Hot food, packed like it came from home</h1>
+          <p class="hero__tagline">Order from six neighbourhood kitchens and get your meal at the door, usually within 40 minutes.</p>
+          <div class="hero__actions">
+            <a class="btn btn--large" href="#menu">Order now</a>
+            <a class="btn btn--large btn--ghost" href="#restaurants">Browse restaurants</a>
+          </div>
+          <ul class="hero__facts">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bike"></use></svg>Free delivery above ₹499</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>Vegetarian choices in every category</li>
+          </ul>
+        </div>
+        <div class="hero__art">
+          <img src="images/hero-spread.svg" alt="Table spread with chicken biryani, pizza, gulab jamun and side dishes" width="800" height="800" fetchpriority="high">
+          <p class="float float--time"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>32 min</strong> average delivery</span></p>
+          <p class="float float--rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span><strong>4.8</strong> Spice Courtyard</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Search bar: the cuisine list filters the restaurant cards ========== -->
+    <section class="search container" aria-label="Find food near you">
+      <form class="search__form" action="#restaurants">
+        <div class="field">
+          <label for="find-area"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>Delivery area</label>
+          <input type="text" id="find-area" name="area" placeholder="Enter your area or pincode" autocomplete="postal-code">
+        </div>
+        <div class="field">
+          <label for="find-cuisine"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>What are you craving?</label>
+          <select id="find-cuisine" name="cuisine">
+            <option value="all">All categories</option>
+                <option value="pizza">Pizza</option>
+                <option value="burgers">Burgers</option>
+                <option value="biryani">Biryani</option>
+                <option value="noodles">Noodles</option>
+                <option value="sushi">Sushi</option>
+                <option value="desserts">Desserts</option>
+          </select>
+        </div>
+        <a class="btn" href="#restaurants">Show restaurants</a>
+      </form>
+    </section>
+
+    <!-- ========== Featured items ========== -->
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="featured-title">Featured today</h2>
+          <p>Three dishes our kitchens are proud of right now.</p>
+        </header>
+        <div class="features">
+          <article class="feature feature--1">
+            <img src="images/dish-chicken-biryani.svg" alt="Featured dish: Hyderabadi chicken biryani" width="600" height="450" loading="lazy">
+            <div class="feature__body">
+              <h3>Hyderabadi chicken biryani</h3>
+              <p>Our most ordered dish this week. The pot is sealed with dough and opened only when it is packed for you.</p>
+              <p class="feature__foot"><span class="price">₹279</span> <a class="btn btn--small" href="#dish-chicken-biryani">See in menu<span class="sr-only">: Hyderabadi chicken biryani</span></a></p>
+            </div>
+          </article>
+          <article class="feature feature--2">
+            <img src="images/dish-margherita.svg" alt="Featured dish: Garden margherita" width="600" height="450" loading="lazy">
+            <div class="feature__body">
+              <h3>Garden margherita</h3>
+              <p>A 48-hour dough, crushed tomatoes and basil added after the bake.</p>
+              <p class="feature__foot"><span class="price">₹199</span> <a class="btn btn--small" href="#dish-margherita">See in menu<span class="sr-only">: Garden margherita</span></a></p>
+            </div>
+          </article>
+          <article class="feature feature--3">
+            <img src="images/dish-gulab-jamun.svg" alt="Featured dish: Warm gulab jamun" width="600" height="450" loading="lazy">
+            <div class="feature__body">
+              <h3>Warm gulab jamun</h3>
+              <p>Soaked in cardamom syrup and sent in an insulated cup.</p>
+              <p class="feature__foot"><span class="price">₹99</span> <a class="btn btn--small" href="#dish-gulab-jamun">See in menu<span class="sr-only">: Warm gulab jamun</span></a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Category filters + menu grid + cart ========== -->
+    <section class="section section--tint" id="categories" aria-labelledby="menu-title">
+      <div class="container" id="menu">
+        <header class="section__head">
+          <h2 id="menu-title">Browse the menu by category</h2>
+          <p>Choose a category, then narrow it down with the filters.</p>
+        </header>
+
+        <ul class="chips" aria-label="Food categories">
+          <li>
+            <input class="chip-input" type="radio" name="category" id="cat-all" value="all" form="filter-form" checked>
+            <label class="chip" for="cat-all"><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-grid"></use></svg><span>All dishes</span></label>
+          </li>
+          <li>
+            <input class="chip-input" type="radio" name="category" id="cat-pizza" value="pizza" form="filter-form">
+            <label class="chip" for="cat-pizza"><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-pizza"></use></svg><span>Pizza</span></label>
+          </li>
+          <li>
+            <input class="chip-input" type="radio" name="category" id="cat-burgers" value="burgers" form="filter-form">
+            <label class="chip" for="cat-burgers"><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-burger"></use></svg><span>Burgers</span></label>
+          </li>
+          <li>
+            <input class="chip-input" type="radio" name="category" id="cat-biryani" value="biryani" form="filter-form">
+            <label class="chip" for="cat-biryani"><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-pot"></use></svg><span>Biryani</span></label>
+          </li>
+          <li>
+            <input class="chip-input" type="radio" name="category" id="cat-noodles" value="noodles" form="filter-form">
+            <label class="chip" for="cat-noodles"><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-noodle"></use></svg><span>Noodles</span></label>
+          </li>
+          <li>
+            <input class="chip-input" type="radio" name="category" id="cat-sushi" value="sushi" form="filter-form">
+            <label class="chip" for="cat-sushi"><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-sushi"></use></svg><span>Sushi</span></label>
+          </li>
+          <li>
+            <input class="chip-input" type="radio" name="category" id="cat-desserts" value="desserts" form="filter-form">
+            <label class="chip" for="cat-desserts"><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-cake"></use></svg><span>Desserts</span></label>
+          </li>
+        </ul>
+
+        <div class="menu-layout">
+          <aside class="filters panel" aria-labelledby="filter-title">
+            <h3 id="filter-title">Filters</h3>
+            <form id="filter-form" action="#menu">
+              <fieldset>
+                <legend>Preferences</legend>
+                <label class="switch" for="veg-only"><input type="checkbox" id="veg-only" name="veg"><span>Vegetarian only</span></label>
+                <label class="switch" for="budget"><input type="checkbox" id="budget" name="budget"><span>₹200 or less</span></label>
+              </fieldset>
+              <button class="btn btn--ghost btn--small" type="reset">Clear filters</button>
+            </form>
+          </aside>
+
+          <div class="dishes">
+          <article class="dish card" id="dish-margherita" data-cat="pizza" data-veg="yes" data-budget="yes">
+            <img class="card__img" src="images/dish-margherita.svg" alt="Round vegetable pizza with tomato slices, olives and basil" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--veg">Vegetarian</p>
+              <h3>Garden margherita</h3>
+              <p class="card__text">Tomato, mozzarella, olives, capsicum and fresh basil.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.6</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>28 min</li>
+                <li>Oven Lane</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹199</p>
+                <input class="add-input" type="checkbox" id="add-margherita" form="cart-form" aria-label="Add Garden margherita to cart, ₹199">
+                <label class="btn btn--small add-btn" for="add-margherita">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-pepperoni" data-cat="pizza" data-veg="no" data-budget="no">
+            <img class="card__img" src="images/dish-pepperoni.svg" alt="Pepperoni pizza cut into six slices" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--nonveg">Non-vegetarian</p>
+              <h3>Double pepperoni</h3>
+              <p class="card__text">Two layers of pepperoni on a slow-proved crust.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.7</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>30 min</li>
+                <li>Oven Lane</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹329</p>
+                <input class="add-input" type="checkbox" id="add-pepperoni" form="cart-form" aria-label="Add Double pepperoni to cart, ₹329">
+                <label class="btn btn--small add-btn" for="add-pepperoni">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-veg-burger" data-cat="burgers" data-veg="yes" data-budget="yes">
+            <img class="card__img" src="images/dish-veg-burger.svg" alt="Vegetable burger in a sesame bun with fries on a dark plate" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--veg">Vegetarian</p>
+              <h3>Crispy veg burger</h3>
+              <p class="card__text">Potato and pea patty, cheddar, lettuce and fries.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.4</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>22 min</li>
+                <li>Bun &amp; Barrel</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹149</p>
+                <input class="add-input" type="checkbox" id="add-veg-burger" form="cart-form" aria-label="Add Crispy veg burger to cart, ₹149">
+                <label class="btn btn--small add-btn" for="add-veg-burger">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-chicken-burger" data-cat="burgers" data-veg="no" data-budget="no">
+            <img class="card__img" src="images/dish-chicken-burger.svg" alt="Chicken burger with melted cheese and fries" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--nonveg">Non-vegetarian</p>
+              <h3>Smoky chicken burger</h3>
+              <p class="card__text">Grilled chicken, smoked sauce, cheese and fries.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.5</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>24 min</li>
+                <li>Bun &amp; Barrel</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹229</p>
+                <input class="add-input" type="checkbox" id="add-chicken-burger" form="cart-form" aria-label="Add Smoky chicken burger to cart, ₹229">
+                <label class="btn btn--small add-btn" for="add-chicken-burger">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-veg-biryani" data-cat="biryani" data-veg="yes" data-budget="yes">
+            <img class="card__img" src="images/dish-veg-biryani.svg" alt="Clay pot of saffron rice with paneer and carrot" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--veg">Vegetarian</p>
+              <h3>Paneer dum biryani</h3>
+              <p class="card__text">Saffron rice sealed and slow cooked with paneer.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.5</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>35 min</li>
+                <li>Spice Courtyard</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹189</p>
+                <input class="add-input" type="checkbox" id="add-veg-biryani" form="cart-form" aria-label="Add Paneer dum biryani to cart, ₹189">
+                <label class="btn btn--small add-btn" for="add-veg-biryani">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-chicken-biryani" data-cat="biryani" data-veg="no" data-budget="no">
+            <img class="card__img" src="images/dish-chicken-biryani.svg" alt="Clay pot of chicken biryani garnished with mint" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--nonveg">Non-vegetarian</p>
+              <h3>Hyderabadi chicken biryani</h3>
+              <p class="card__text">Marinated chicken, long grain rice and fried onion.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.8</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>38 min</li>
+                <li>Spice Courtyard</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹279</p>
+                <input class="add-input" type="checkbox" id="add-chicken-biryani" form="cart-form" aria-label="Add Hyderabadi chicken biryani to cart, ₹279">
+                <label class="btn btn--small add-btn" for="add-chicken-biryani">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-hakka-noodles" data-cat="noodles" data-veg="yes" data-budget="yes">
+            <img class="card__img" src="images/dish-hakka-noodles.svg" alt="Bowl of vegetable noodles with chopsticks" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--veg">Vegetarian</p>
+              <h3>Veg hakka noodles</h3>
+              <p class="card__text">Wok-tossed noodles with paneer, broccoli and chilli.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.3</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>25 min</li>
+                <li>Wok Street</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹169</p>
+                <input class="add-input" type="checkbox" id="add-hakka-noodles" form="cart-form" aria-label="Add Veg hakka noodles to cart, ₹169">
+                <label class="btn btn--small add-btn" for="add-hakka-noodles">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-prawn-noodles" data-cat="noodles" data-veg="no" data-budget="no">
+            <img class="card__img" src="images/dish-prawn-noodles.svg" alt="Red bowl of prawn noodles with chopsticks" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--nonveg">Non-vegetarian</p>
+              <h3>Chilli prawn noodles</h3>
+              <p class="card__text">Juicy prawns, noodles and a hot garlic glaze.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.6</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>27 min</li>
+                <li>Wok Street</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹299</p>
+                <input class="add-input" type="checkbox" id="add-prawn-noodles" form="cart-form" aria-label="Add Chilli prawn noodles to cart, ₹299">
+                <label class="btn btn--small add-btn" for="add-prawn-noodles">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-avocado-roll" data-cat="sushi" data-veg="yes" data-budget="yes">
+            <img class="card__img" src="images/dish-avocado-roll.svg" alt="Plate of avocado and cucumber sushi rolls" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--veg">Vegetarian</p>
+              <h3>Avocado cucumber roll</h3>
+              <p class="card__text">Seven pieces with wasabi and pickled ginger.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.2</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>32 min</li>
+                <li>Tide &amp; Rice</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹199</p>
+                <input class="add-input" type="checkbox" id="add-avocado-roll" form="cart-form" aria-label="Add Avocado cucumber roll to cart, ₹199">
+                <label class="btn btn--small add-btn" for="add-avocado-roll">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-salmon-roll" data-cat="sushi" data-veg="no" data-budget="no">
+            <img class="card__img" src="images/dish-salmon-roll.svg" alt="Plate of salmon sushi rolls with chopsticks" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--nonveg">Non-vegetarian</p>
+              <h3>Salmon maki roll</h3>
+              <p class="card__text">Seven pieces of salmon and cucumber maki.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.7</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>34 min</li>
+                <li>Tide &amp; Rice</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹399</p>
+                <input class="add-input" type="checkbox" id="add-salmon-roll" form="cart-form" aria-label="Add Salmon maki roll to cart, ₹399">
+                <label class="btn btn--small add-btn" for="add-salmon-roll">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-gulab-jamun" data-cat="desserts" data-veg="yes" data-budget="yes">
+            <img class="card__img" src="images/dish-gulab-jamun.svg" alt="Plate of gulab jamun in syrup topped with pistachio" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--veg">Vegetarian</p>
+              <h3>Warm gulab jamun</h3>
+              <p class="card__text">Five soft dumplings in cardamom syrup with pistachio.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.9</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>20 min</li>
+                <li>Meetha Corner</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹99</p>
+                <input class="add-input" type="checkbox" id="add-gulab-jamun" form="cart-form" aria-label="Add Warm gulab jamun to cart, ₹99">
+                <label class="btn btn--small add-btn" for="add-gulab-jamun">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          <article class="dish card" id="dish-berry-waffle" data-cat="desserts" data-veg="yes" data-budget="no">
+            <img class="card__img" src="images/dish-berry-waffle.svg" alt="Waffle topped with ice cream, berries and chocolate" width="600" height="450" loading="lazy">
+            <div class="card__body">
+              <p class="diet diet--veg">Vegetarian</p>
+              <h3>Berry chocolate waffle</h3>
+              <p class="card__text">Crisp waffle, vanilla scoop, berries and cocoa sauce.</p>
+              <ul class="meta" aria-label="Dish details">
+                <li><svg class="icon icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.5</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>23 min</li>
+                <li>Meetha Corner</li>
+              </ul>
+              <div class="dish__buy">
+                <p class="price">₹219</p>
+                <input class="add-input" type="checkbox" id="add-berry-waffle" form="cart-form" aria-label="Add Berry chocolate waffle to cart, ₹219">
+                <label class="btn btn--small add-btn" for="add-berry-waffle">
+                  <span class="add-btn__off"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Add</span>
+                  <span class="add-btn__on"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Added</span>
+                </label>
+              </div>
+            </div>
+          </article>
+          </div>
+
+          <aside class="cart panel" id="cart" aria-labelledby="cart-title">
+            <h3 id="cart-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg>Your cart</h3>
+            <p class="cart__empty">Your cart is empty. Select “Add” on any dish.</p>
+            <ul class="cart__list">
+            <li class="cart__row" data-item="margherita">
+              <span>Garden margherita</span>
+              <span class="cart__price">₹199</span>
+              <label class="cart__remove" for="add-margherita">Remove<span class="sr-only"> Garden margherita</span></label>
+            </li>
+            <li class="cart__row" data-item="pepperoni">
+              <span>Double pepperoni</span>
+              <span class="cart__price">₹329</span>
+              <label class="cart__remove" for="add-pepperoni">Remove<span class="sr-only"> Double pepperoni</span></label>
+            </li>
+            <li class="cart__row" data-item="veg-burger">
+              <span>Crispy veg burger</span>
+              <span class="cart__price">₹149</span>
+              <label class="cart__remove" for="add-veg-burger">Remove<span class="sr-only"> Crispy veg burger</span></label>
+            </li>
+            <li class="cart__row" data-item="chicken-burger">
+              <span>Smoky chicken burger</span>
+              <span class="cart__price">₹229</span>
+              <label class="cart__remove" for="add-chicken-burger">Remove<span class="sr-only"> Smoky chicken burger</span></label>
+            </li>
+            <li class="cart__row" data-item="veg-biryani">
+              <span>Paneer dum biryani</span>
+              <span class="cart__price">₹189</span>
+              <label class="cart__remove" for="add-veg-biryani">Remove<span class="sr-only"> Paneer dum biryani</span></label>
+            </li>
+            <li class="cart__row" data-item="chicken-biryani">
+              <span>Hyderabadi chicken biryani</span>
+              <span class="cart__price">₹279</span>
+              <label class="cart__remove" for="add-chicken-biryani">Remove<span class="sr-only"> Hyderabadi chicken biryani</span></label>
+            </li>
+            <li class="cart__row" data-item="hakka-noodles">
+              <span>Veg hakka noodles</span>
+              <span class="cart__price">₹169</span>
+              <label class="cart__remove" for="add-hakka-noodles">Remove<span class="sr-only"> Veg hakka noodles</span></label>
+            </li>
+            <li class="cart__row" data-item="prawn-noodles">
+              <span>Chilli prawn noodles</span>
+              <span class="cart__price">₹299</span>
+              <label class="cart__remove" for="add-prawn-noodles">Remove<span class="sr-only"> Chilli prawn noodles</span></label>
+            </li>
+            <li class="cart__row" data-item="avocado-roll">
+              <span>Avocado cucumber roll</span>
+              <span class="cart__price">₹199</span>
+              <label class="cart__remove" for="add-avocado-roll">Remove<span class="sr-only"> Avocado cucumber roll</span></label>
+            </li>
+            <li class="cart__row" data-item="salmon-roll">
+              <span>Salmon maki roll</span>
+              <span class="cart__price">₹399</span>
+              <label class="cart__remove" for="add-salmon-roll">Remove<span class="sr-only"> Salmon maki roll</span></label>
+            </li>
+            <li class="cart__row" data-item="gulab-jamun">
+              <span>Warm gulab jamun</span>
+              <span class="cart__price">₹99</span>
+              <label class="cart__remove" for="add-gulab-jamun">Remove<span class="sr-only"> Warm gulab jamun</span></label>
+            </li>
+            <li class="cart__row" data-item="berry-waffle">
+              <span>Berry chocolate waffle</span>
+              <span class="cart__price">₹219</span>
+              <label class="cart__remove" for="add-berry-waffle">Remove<span class="sr-only"> Berry chocolate waffle</span></label>
+            </li>
+            </ul>
+            <p class="cart__total">Item total</p>
+            <form id="cart-form" action="#cart">
+              <button class="btn btn--ghost btn--small cart__clear" type="reset">Empty cart</button>
+            </form>
+          </aside>
+        </div>
+
+        <a class="cart-bar" href="#cart"><span class="cart-bar__count"></span><span>View cart</span></a>
+      </div>
+    </section>
+
+    <!-- ========== Restaurant cards ========== -->
+    <section class="section" id="restaurants" aria-labelledby="rest-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="rest-title">Featured restaurants</h2>
+          <p>Use the cuisine list in the search bar to show only the kitchens that serve it.</p>
+        </header>
+        <div class="restaurants">
+          <article class="restaurant card" data-serves="pizza desserts">
+            <div class="restaurant__media">
+              <img class="card__img" src="images/rest-oven.svg" alt="Two pizzas and a tomato dip on a red table" width="600" height="400" loading="lazy">
+              <p class="badge">20% off</p>
+            </div>
+            <div class="card__body">
+              <div class="restaurant__title">
+                <h3>Oven Lane</h3>
+                <p class="rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.7</p>
+              </div>
+              <p class="card__text">Pizza and Italian desserts</p>
+              <ul class="meta" aria-label="Delivery details">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>25–35 min</li>
+                <li>₹500 for two</li>
+              </ul>
+              <details class="popular">
+                <summary>Popular dishes</summary>
+                <ul><li>Garden margherita</li><li>Double pepperoni</li></ul>
+                <a href="#menu">Order from the menu</a>
+              </details>
+            </div>
+          </article>
+          <article class="restaurant card" data-serves="biryani desserts">
+            <div class="restaurant__media">
+              <img class="card__img" src="images/rest-spice.svg" alt="Biryani pot with sweets and raita on a purple table" width="600" height="400" loading="lazy">
+              <p class="badge">Top rated</p>
+            </div>
+            <div class="card__body">
+              <div class="restaurant__title">
+                <h3>Spice Courtyard</h3>
+                <p class="rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.8</p>
+              </div>
+              <p class="card__text">Biryani and North Indian sweets</p>
+              <ul class="meta" aria-label="Delivery details">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>35–45 min</li>
+                <li>₹450 for two</li>
+              </ul>
+              <details class="popular">
+                <summary>Popular dishes</summary>
+                <ul><li>Hyderabadi chicken biryani</li><li>Paneer dum biryani</li></ul>
+                <a href="#menu">Order from the menu</a>
+              </details>
+            </div>
+          </article>
+          <article class="restaurant card" data-serves="burgers">
+            <div class="restaurant__media">
+              <img class="card__img" src="images/rest-burger.svg" alt="Two burgers with fries on a yellow table" width="600" height="400" loading="lazy">
+              <p class="badge">Fast delivery</p>
+            </div>
+            <div class="card__body">
+              <div class="restaurant__title">
+                <h3>Bun &amp; Barrel</h3>
+                <p class="rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.5</p>
+              </div>
+              <p class="card__text">Burgers and fries</p>
+              <ul class="meta" aria-label="Delivery details">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>20–30 min</li>
+                <li>₹350 for two</li>
+              </ul>
+              <details class="popular">
+                <summary>Popular dishes</summary>
+                <ul><li>Smoky chicken burger</li><li>Crispy veg burger</li></ul>
+                <a href="#menu">Order from the menu</a>
+              </details>
+            </div>
+          </article>
+          <article class="restaurant card" data-serves="noodles">
+            <div class="restaurant__media">
+              <img class="card__img" src="images/rest-wok.svg" alt="Two bowls of noodles on a teal table" width="600" height="400" loading="lazy">
+              <p class="badge">Free delivery</p>
+            </div>
+            <div class="card__body">
+              <div class="restaurant__title">
+                <h3>Wok Street</h3>
+                <p class="rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.4</p>
+              </div>
+              <p class="card__text">Indo-Chinese noodles</p>
+              <ul class="meta" aria-label="Delivery details">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>25–30 min</li>
+                <li>₹400 for two</li>
+              </ul>
+              <details class="popular">
+                <summary>Popular dishes</summary>
+                <ul><li>Veg hakka noodles</li><li>Chilli prawn noodles</li></ul>
+                <a href="#menu">Order from the menu</a>
+              </details>
+            </div>
+          </article>
+          <article class="restaurant card" data-serves="sushi noodles">
+            <div class="restaurant__media">
+              <img class="card__img" src="images/rest-sushi.svg" alt="Sushi platter with soy sauce and wasabi" width="600" height="400" loading="lazy">
+              <p class="badge">New</p>
+            </div>
+            <div class="card__body">
+              <div class="restaurant__title">
+                <h3>Tide &amp; Rice</h3>
+                <p class="rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.6</p>
+              </div>
+              <p class="card__text">Sushi and ramen-style noodles</p>
+              <ul class="meta" aria-label="Delivery details">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>30–40 min</li>
+                <li>₹800 for two</li>
+              </ul>
+              <details class="popular">
+                <summary>Popular dishes</summary>
+                <ul><li>Salmon maki roll</li><li>Avocado cucumber roll</li></ul>
+                <a href="#menu">Order from the menu</a>
+              </details>
+            </div>
+          </article>
+          <article class="restaurant card" data-serves="desserts">
+            <div class="restaurant__media">
+              <img class="card__img" src="images/rest-sweet.svg" alt="Waffle and gulab jamun on a pink table" width="600" height="400" loading="lazy">
+              <p class="badge">Pure veg</p>
+            </div>
+            <div class="card__body">
+              <div class="restaurant__title">
+                <h3>Meetha Corner</h3>
+                <p class="rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><span class="sr-only">Rating </span>4.9</p>
+              </div>
+              <p class="card__text">Waffles and Indian sweets</p>
+              <ul class="meta" aria-label="Delivery details">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>15–25 min</li>
+                <li>₹250 for two</li>
+              </ul>
+              <details class="popular">
+                <summary>Popular dishes</summary>
+                <ul><li>Warm gulab jamun</li><li>Berry chocolate waffle</li></ul>
+                <a href="#menu">Order from the menu</a>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Offers ========== -->
+    <section class="section section--dark" id="offers" aria-labelledby="offers-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="offers-title">Offers on the table</h2>
+          <p>Sample coupons for this demo store.</p>
+        </header>
+        <ul class="offers">
+          <li class="offer offer--sun"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg><h3>50% off your first order</h3><p>Save up to ₹100.</p><p class="offer__code">Code: <strong>TRAIL50</strong></p></li>
+          <li class="offer offer--mint"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bike"></use></svg><h3>Free delivery</h3><p>On every order above ₹499.</p><p class="offer__code">Applied automatically</p></li>
+          <li class="offer offer--rose"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gift"></use></svg><h3>Burger Fridays</h3><p>Buy one burger and get one free.</p><p class="offer__code">Code: <strong>FRIBUN</strong></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== How it works: an ordered list because the steps are a sequence ========== -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="how-title">From kitchen to doorstep</h2>
+        </header>
+        <ol class="steps">
+          <li><h3>Choose your dishes</h3><p>Filter by category, diet or price and add what you like to the cart.</p></li>
+          <li><h3>We cook and pack</h3><p>The kitchen starts when the order arrives and seals each box.</p></li>
+          <li><h3>A rider brings it over</h3><p>Your food travels in an insulated bag straight to your door.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== Testimonials ========== -->
+    <section class="section section--tint" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="reviews-title">What our customers say</h2>
+          <p>These are sample reviews written for this student project.</p>
+        </header>
+        <ul class="reviews">
+          <li>
+            <figure class="review card">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></p>
+              <blockquote><p>The biryani arrived hot with the seal still on. The veg filter saves me scrolling past things I will not order.</p></blockquote>
+              <figcaption>
+                <img src="images/avatar-aanya.svg" alt="Illustrated portrait of Aanya S." width="120" height="120" loading="lazy">
+                <span><strong>Aanya S.</strong><br>Student, hostel block C</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="review card">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></p>
+              <blockquote><p>I like that the price and delivery time are on every card. I can decide in under a minute.</p></blockquote>
+              <figcaption>
+                <img src="images/avatar-kabir.svg" alt="Illustrated portrait of Kabir M." width="120" height="120" loading="lazy">
+                <span><strong>Kabir M.</strong><br>Designer</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="review card">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></p>
+              <blockquote><p>Ordered dessert for a family evening. The gulab jamun was still warm when it reached us.</p></blockquote>
+              <figcaption>
+                <img src="images/avatar-meera.svg" alt="Illustrated portrait of Meera R." width="120" height="120" loading="lazy">
+                <span><strong>Meera R.</strong><br>Teacher</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== App promo ========== -->
+    <section class="section" id="app" aria-labelledby="app-title">
+      <div class="container">
+        <div class="app">
+          <div class="app__copy">
+            <h2 id="app-title">Take the trail with you</h2>
+            <p>A concept for the Tiffin Trail mobile app.</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Reorder a favourite meal quickly</li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Follow your rider on the way</li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Keep your coupons in one place</li>
+            </ul>
+            <a class="btn btn--sun btn--large" href="#contact">Join the waitlist</a>
+          </div>
+          <div class="phone" role="img" aria-label="Phone screen showing an order that is on its way">
+            <div class="phone__screen">
+              <p class="phone__title">Order on the way</p>
+              <img src="images/dish-chicken-biryani.svg" alt="" width="600" height="450" loading="lazy">
+              <p>Arriving in 12 minutes</p>
+              <div class="phone__track"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ accordion ========== -->
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <header class="section__head">
+          <h2 id="faq-title">Questions people ask</h2>
+        </header>
+        <div>
+          <details class="faq__item" name="faq">
+            <summary>How do I filter the menu?</summary>
+            <p>Pick a category above the menu. You can also turn on “Vegetarian only” or “₹200 or less”. Select “Clear filters” to start again.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary>How do I remove a dish from my cart?</summary>
+            <p>Select “Added” on the dish again, or use “Remove” inside the cart.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary>When is delivery free?</summary>
+            <p>The sample offer gives free delivery on orders above ₹499.</p>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary>Can I place a real order here?</summary>
+            <p>No. Tiffin Trail is a student project built with HTML and CSS, so no order or payment is processed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Contact / sign-up form ========== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact__intro">
+          <h2 id="contact-title">Sign up or send an enquiry</h2>
+          <p>Fields marked * are required.</p>
+          <ul class="contact__list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><a href="mailto:garvitkhatri05@gmail.com">garvitkhatri05@gmail.com</a></li>
+          </ul>
+        </div>
+        <form class="form panel" action="#form-note" method="get">
+          <div class="field">
+            <label for="name">Full name *</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required minlength="2">
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel-national" pattern="[0-9]{10}" title="Enter 10 digits" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="topic">I want to *</label>
+            <select id="topic" name="topic" required>
+              <option value="">Choose one</option>
+              <option>Sign up for offers</option>
+              <option>Ask about an order</option>
+              <option>List my restaurant</option>
+              <option>Join the app waitlist</option>
+            </select>
+          </div>
+          <fieldset class="field field--full">
+            <legend>Food preference</legend>
+            <label><input type="radio" name="diet" value="veg"> Vegetarian</label>
+            <label><input type="radio" name="diet" value="any" checked> Everything</label>
+          </fieldset>
+          <div class="field field--full">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us how we can help" required></textarea>
+          </div>
+          <label class="field--full consent"><input type="checkbox" name="consent" required> I agree to be contacted about this request. *</label>
+          <button class="btn btn--large field--full" type="submit">Send request</button>
+          <p class="form__note field--full" id="form-note" role="status"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Your form passed every check. This is a static demo, so nothing was sent to a server.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <p class="brand brand--light"><img src="images/favicon.svg" alt="" width="44" height="44"><span>Tiffin Trail</span></p>
+        <p>Neighbourhood food, delivered warm.</p>
+        <ul class="socials" aria-label="Social links">
+          <li><a href="https://www.instagram.com/" aria-label="Photos on Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg></a></li>
+          <li><a href="https://x.com/" aria-label="Updates on X"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg></a></li>
+          <li><a href="https://www.youtube.com/" aria-label="Videos on YouTube"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></a></li>
+          <li><a href="mailto:garvitkhatri05@gmail.com" aria-label="Send an email"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg></a></li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#featured">Featured dishes</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h2>Project by</h2>
+        <address>
+        <ul>
+          <li>Garvit Khatri</li>
+          <li>Roll number: 2601660023</li>
+          <li><a href="mailto:garvitkhatri05@gmail.com">garvitkhatri05@gmail.com</a></li>
+        </ul>
+        </address>
+      </div>
+    </div>
+    <p class="container footer__legal">© 2026 Garvit Khatri. Web Dev I Capstone, Lab Assignment 5. Restaurants, prices and reviews are fictional.</p>
+  </footer>
+</body>
+</html>
